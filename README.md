@@ -7,6 +7,11 @@ Many entries are 2025–2026 preprints without peer review; a venue is listed on
 ## Contents
 
 - [Papers](#papers)
+  - [Graph-grounded code generation](#graph-grounded-code-generation)
+  - [Code graphs for retrieval and navigation](#code-graphs-for-retrieval-and-navigation)
+  - [Architecture models and traceability](#architecture-models-and-traceability)
+  - [Architecture design with LLM agents](#architecture-design-with-llm-agents)
+  - [Architecture decisions and knowledge](#architecture-decisions-and-knowledge)
   - [Software factories](#software-factories)
   - [Benchmarks for whole-repo and backend generation](#benchmarks-for-whole-repo-and-backend-generation)
   - [Specifications and clarification](#specifications-and-clarification)
@@ -14,12 +19,7 @@ Many entries are 2025–2026 preprints without peer review; a venue is listed on
   - [Parallel agents and coordination](#parallel-agents-and-coordination)
   - [Cost and token use](#cost-and-token-use)
   - [Harness self-improvement](#harness-self-improvement)
-  - [Graph-grounded code generation](#graph-grounded-code-generation)
-  - [Code graphs for retrieval and navigation](#code-graphs-for-retrieval-and-navigation)
   - [Agent tool interfaces (MCP)](#agent-tool-interfaces-mcp)
-  - [Architecture models and traceability](#architecture-models-and-traceability)
-  - [Architecture design with LLM agents](#architecture-design-with-llm-agents)
-  - [Architecture decisions and knowledge](#architecture-decisions-and-knowledge)
   - [Provenance](#provenance)
   - [Surveys](#surveys)
 - [Tools](tools.md)
@@ -27,6 +27,57 @@ Many entries are 2025–2026 preprints without peer review; a venue is listed on
 - [License](#license)
 
 ## Papers
+
+### Graph-grounded code generation
+
+- [RPG: Repository Planning Graph](https://arxiv.org/abs/2509.16198) – One graph (capabilities, files, interfaces, data flows) replaces the text plan; topological, test-first generation. *2025.*
+- [iEcoreGen](https://arxiv.org/abs/2512.05498) – Deterministic generator writes structure from an EMF model; the LLM only fills method bodies. *Preprint, 2025.*
+- [Metamodel-Guided Model Generation with Layered Constraints](https://arxiv.org/abs/2510.25890) – Spec constraints linked to metamodel elements, enforced at generation time, then validated with bounded repair; all 60 AUTOSAR runs passed acceptance and all 255 ARXML files passed XSD. *Preprint, 2025.*
+- [Type-Constrained Code Generation](https://arxiv.org/abs/2504.09246) – Type-constrained decoding cuts compile errors by more than half. *PLDI 2025.*
+- [Grammar Prompting](https://arxiv.org/abs/2305.19234) – Constrain generation with a domain-specific grammar. *NeurIPS 2023.*
+- [Private-Library-Oriented Code Generation](https://arxiv.org/abs/2307.15370) – Generating code against APIs the model never saw. *2023.*
+- [Code Graph Model](https://arxiv.org/abs/2505.16901) – Code graph structure fed directly into the model. *NeurIPS 2025.*
+
+### Code graphs for retrieval and navigation
+
+- [LocAgent](https://arxiv.org/abs/2503.09089) – Typed graph (contain, import, invoke, inherit) + search/traverse/retrieve tools; 92.7% file-level localization at ~86% lower cost. *2025.*
+- [RepoGraph](https://arxiv.org/abs/2410.14684) – k-hop ego-graphs around relevant entities as a plug-in for other frameworks. *ICLR 2025.*
+- [CodexGraph](https://arxiv.org/abs/2408.03910) – "Write then translate": one agent asks in natural language, another turns it into a fixed-schema graph query. *NAACL 2025.*
+- [KGCompass](https://arxiv.org/abs/2503.21710) – Knowledge graph links issues and PRs to code; multi-hop paths find 89.7% of bugs with no location hint. *2025.*
+- [Codebase-Memory](https://arxiv.org/abs/2603.27277) – Tree-sitter code graph via 14 typed MCP tools; 10× fewer tokens than reading files. *Preprint, 2026.*
+- [Codified Context](https://arxiv.org/abs/2602.20478) – Agent knowledge split into a "hot" constitution and a "cold" spec base served through MCP. *2026.*
+- [GraphRAG-Bench](https://arxiv.org/abs/2506.05690) – GraphRAG helps on multi-hop questions, often loses to plain RAG on simple lookups. *ICLR 2026.*
+
+### Architecture models and traceability
+
+- [Software Reflexion Models](https://bibtex.github.io/FSE-1995-MurphyNS.html) – Classic: compare a high-level model with one extracted from code; report convergences, divergences, absences. *FSE 1995.*
+- [TransArC: Recovering Trace Links Between Documentation and Code](https://conf.researchr.org/details/icse-2024/icse-2024-research-track/129/Recovering-Trace-Links-Between-Software-Documentation-And-Code) – Architecture model as intermediate artifact: F1 0.98 model → code, 0.82 docs → code. *ICSE 2024.*
+- [Who's Who? (ExArch / ArTEMiS)](https://arxiv.org/abs/2511.02434) – LLM recovers the architecture model from docs and code without a hand-made model (F1 ~0.86). *2025.*
+- [Detecting Inconsistencies in Software Architecture Documentation (ArDoCo)](https://publikationen.bibliothek.kit.edu/1000158208) – Finds model elements the docs never mention and vice versa. *ICSA 2023.*
+- [Model-Based Construction of EA Knowledge Graphs](https://repositum.tuwien.at/handle/20.500.12708/136173) – ArchiMate models as a property graph; graph queries detect EA smells. *EDOC 2022.*
+- [EA smells on 347 models (Smajevic, Hacks, Bork)](https://dl.gi.de/items/b8be98b7-d199-49bb-a700-c2445675c536/full) – Predecessor of the EA knowledge graph work. *PoEM 2021.*
+- [LLMs on an ArchiMate knowledge graph (Reitemeyer & Fill)](https://arxiv.org/abs/2501.03566) – Narrow tasks go well, complex tasks badly. *2025.*
+- [Automated Domain Modeling with LLMs](https://dblp.org/rec/conf/models/ChenYCLMV23) – F1 0.76 for classes, 0.34 for relationships; LLMs miss elements rather than invent them. *MODELS 2023.*
+
+### Architecture design with LLM agents
+
+- [A-SAW: Agentic Software Architecture Workflow](https://arxiv.org/abs/2610.13647) – C4 model in git + typed element catalog; agent drafts, human approves; traceability is the weak spot. *Preprint, 2026.*
+- [Collaborative LLM Agents for C4 Architecture Design](https://arxiv.org/abs/2510.22787) – Agents produce C4 views, evaluated by deterministic checks plus an LLM judge. *HICSS-59, 2026.*
+- [Service Cutter](https://doi.org/10.1007/978-3-319-44482-6_12) – Coupling graph with 16 criteria clustered into service candidates. *ESOCC 2016.*
+- [Automating Domain-Driven Design](https://arxiv.org/abs/2603.26244) – LLM handles early DDD steps; errors compound at aggregates, contexts split too finely. *2026.*
+
+### Architecture decisions and knowledge
+
+- [Software Architecture as a Set of Architectural Design Decisions](https://doi.org/10.1109/WICSA.2005.61) – Classic: architecture as decisions, not just structure. *WICSA 2005.*
+- [Architecture Decisions: Demystifying Architecture](https://ieeexplore.ieee.org/document/1407822) – Classic decision record template. *IEEE Software 2005.*
+- [Building Up and Reasoning About Architectural Knowledge](https://doi.org/10.1007/11921998_8) – Classic ontology of architectural knowledge. *QoSA 2006.*
+- [Understanding Software Architecture Erosion](https://arxiv.org/abs/2112.10934) – Technical and non-technical causes of erosion, including "knowledge vaporization". *JSEP 2022.*
+- [Context Matters: Context Strategies for ADR Generation](https://arxiv.org/abs/2604.03826) – 750 repos; the last 3–5 ADRs give the best quality/cost trade-off. *EASE 2026.*
+- [DRAFT-ing Architectural Design Decisions using LLMs](https://arxiv.org/abs/2504.08207) – Retrieval + few-shot + fine-tuning on 4,911 ADRs. *2025.*
+- [ADR generation with LLMs (DRAFT predecessor)](https://arxiv.org/abs/2403.01709) – Earlier study of LLM-generated design decisions. *ICSA 2024.*
+- [Using LLMs in Generating Design Rationale](https://arxiv.org/abs/2504.20781) – Precision ~0.27, recall 0.63–0.72: good at "what did we forget", bad at "what is true". *ACM TOSEM 2025.*
+- Semantic Modeling of ADRs (Karetnikov et al.) – ADRs as semantic models. *SANER 2024 ERA.*
+- Using ADRs in Open Source Projects (Buchgeher et al.) – How ADRs are used in practice. *IEEE Access 2023.*
 
 ### Software factories
 
@@ -76,62 +127,11 @@ Many entries are 2025–2026 preprints without peer review; a venue is listed on
 
 - [Harness²: Recursive Agent Harnessing for an Open World](https://arxiv.org/abs/2610.14224) – Agent refines its own harness without verifiers (contrastive Propose-Probe-Compose) and distills the edits into a harness for future tasks; up to +11.8 pp on three professional benchmarks. *Preprint, 2026.*
 
-### Graph-grounded code generation
-
-- [RPG: Repository Planning Graph](https://arxiv.org/abs/2509.16198) – One graph (capabilities, files, interfaces, data flows) replaces the text plan; topological, test-first generation. *2025.*
-- [iEcoreGen](https://arxiv.org/abs/2512.05498) – Deterministic generator writes structure from an EMF model; the LLM only fills method bodies. *Preprint, 2025.*
-- [Metamodel-Guided Model Generation with Layered Constraints](https://arxiv.org/abs/2510.25890) – Spec constraints linked to metamodel elements, enforced at generation time, then validated with bounded repair; all 60 AUTOSAR runs passed acceptance and all 255 ARXML files passed XSD. *Preprint, 2025.*
-- [Type-Constrained Code Generation](https://arxiv.org/abs/2504.09246) – Type-constrained decoding cuts compile errors by more than half. *PLDI 2025.*
-- [Grammar Prompting](https://arxiv.org/abs/2305.19234) – Constrain generation with a domain-specific grammar. *NeurIPS 2023.*
-- [Private-Library-Oriented Code Generation](https://arxiv.org/abs/2307.15370) – Generating code against APIs the model never saw. *2023.*
-- [Code Graph Model](https://arxiv.org/abs/2505.16901) – Code graph structure fed directly into the model. *NeurIPS 2025.*
-
-### Code graphs for retrieval and navigation
-
-- [LocAgent](https://arxiv.org/abs/2503.09089) – Typed graph (contain, import, invoke, inherit) + search/traverse/retrieve tools; 92.7% file-level localization at ~86% lower cost. *2025.*
-- [RepoGraph](https://arxiv.org/abs/2410.14684) – k-hop ego-graphs around relevant entities as a plug-in for other frameworks. *ICLR 2025.*
-- [CodexGraph](https://arxiv.org/abs/2408.03910) – "Write then translate": one agent asks in natural language, another turns it into a fixed-schema graph query. *NAACL 2025.*
-- [KGCompass](https://arxiv.org/abs/2503.21710) – Knowledge graph links issues and PRs to code; multi-hop paths find 89.7% of bugs with no location hint. *2025.*
-- [Codebase-Memory](https://arxiv.org/abs/2603.27277) – Tree-sitter code graph via 14 typed MCP tools; 10× fewer tokens than reading files. *Preprint, 2026.*
-- [Codified Context](https://arxiv.org/abs/2602.20478) – Agent knowledge split into a "hot" constitution and a "cold" spec base served through MCP. *2026.*
-- [GraphRAG-Bench](https://arxiv.org/abs/2506.05690) – GraphRAG helps on multi-hop questions, often loses to plain RAG on simple lookups. *ICLR 2026.*
-
 ### Agent tool interfaces (MCP)
 
 - [MCP Tool Descriptions Are Smelly!](https://arxiv.org/abs/2602.14878) – 97.1% of 856 tool descriptions have a smell; fixing them gives +5.85 pp median task success. *Preprint, 2026.*
 - [MCP-Universe](https://arxiv.org/abs/2508.14704) – Benchmark of agents on real MCP servers. *2025.*
 - [MCP-Bench](https://arxiv.org/abs/2508.20453) – Benchmark of tool-using agents over MCP. *2025.*
-
-### Architecture models and traceability
-
-- [Software Reflexion Models](https://bibtex.github.io/FSE-1995-MurphyNS.html) – Classic: compare a high-level model with one extracted from code; report convergences, divergences, absences. *FSE 1995.*
-- [TransArC: Recovering Trace Links Between Documentation and Code](https://conf.researchr.org/details/icse-2024/icse-2024-research-track/129/Recovering-Trace-Links-Between-Software-Documentation-And-Code) – Architecture model as intermediate artifact: F1 0.98 model → code, 0.82 docs → code. *ICSE 2024.*
-- [Who's Who? (ExArch / ArTEMiS)](https://arxiv.org/abs/2511.02434) – LLM recovers the architecture model from docs and code without a hand-made model (F1 ~0.86). *2025.*
-- [Detecting Inconsistencies in Software Architecture Documentation (ArDoCo)](https://publikationen.bibliothek.kit.edu/1000158208) – Finds model elements the docs never mention and vice versa. *ICSA 2023.*
-- [Model-Based Construction of EA Knowledge Graphs](https://repositum.tuwien.at/handle/20.500.12708/136173) – ArchiMate models as a property graph; graph queries detect EA smells. *EDOC 2022.*
-- [EA smells on 347 models (Smajevic, Hacks, Bork)](https://dl.gi.de/items/b8be98b7-d199-49bb-a700-c2445675c536/full) – Predecessor of the EA knowledge graph work. *PoEM 2021.*
-- [LLMs on an ArchiMate knowledge graph (Reitemeyer & Fill)](https://arxiv.org/abs/2501.03566) – Narrow tasks go well, complex tasks badly. *2025.*
-- [Automated Domain Modeling with LLMs](https://dblp.org/rec/conf/models/ChenYCLMV23) – F1 0.76 for classes, 0.34 for relationships; LLMs miss elements rather than invent them. *MODELS 2023.*
-
-### Architecture design with LLM agents
-
-- [A-SAW: Agentic Software Architecture Workflow](https://arxiv.org/abs/2610.13647) – C4 model in git + typed element catalog; agent drafts, human approves; traceability is the weak spot. *Preprint, 2026.*
-- [Collaborative LLM Agents for C4 Architecture Design](https://arxiv.org/abs/2510.22787) – Agents produce C4 views, evaluated by deterministic checks plus an LLM judge. *HICSS-59, 2026.*
-- [Service Cutter](https://doi.org/10.1007/978-3-319-44482-6_12) – Coupling graph with 16 criteria clustered into service candidates. *ESOCC 2016.*
-- [Automating Domain-Driven Design](https://arxiv.org/abs/2603.26244) – LLM handles early DDD steps; errors compound at aggregates, contexts split too finely. *2026.*
-
-### Architecture decisions and knowledge
-
-- [Software Architecture as a Set of Architectural Design Decisions](https://doi.org/10.1109/WICSA.2005.61) – Classic: architecture as decisions, not just structure. *WICSA 2005.*
-- [Architecture Decisions: Demystifying Architecture](https://ieeexplore.ieee.org/document/1407822) – Classic decision record template. *IEEE Software 2005.*
-- [Building Up and Reasoning About Architectural Knowledge](https://doi.org/10.1007/11921998_8) – Classic ontology of architectural knowledge. *QoSA 2006.*
-- [Understanding Software Architecture Erosion](https://arxiv.org/abs/2112.10934) – Technical and non-technical causes of erosion, including "knowledge vaporization". *JSEP 2022.*
-- [Context Matters: Context Strategies for ADR Generation](https://arxiv.org/abs/2604.03826) – 750 repos; the last 3–5 ADRs give the best quality/cost trade-off. *EASE 2026.*
-- [DRAFT-ing Architectural Design Decisions using LLMs](https://arxiv.org/abs/2504.08207) – Retrieval + few-shot + fine-tuning on 4,911 ADRs. *2025.*
-- [ADR generation with LLMs (DRAFT predecessor)](https://arxiv.org/abs/2403.01709) – Earlier study of LLM-generated design decisions. *ICSA 2024.*
-- [Using LLMs in Generating Design Rationale](https://arxiv.org/abs/2504.20781) – Precision ~0.27, recall 0.63–0.72: good at "what did we forget", bad at "what is true". *ACM TOSEM 2025.*
-- Semantic Modeling of ADRs (Karetnikov et al.) – ADRs as semantic models. *SANER 2024 ERA.*
-- Using ADRs in Open Source Projects (Buchgeher et al.) – How ADRs are used in practice. *IEEE Access 2023.*
 
 ### Provenance
 
