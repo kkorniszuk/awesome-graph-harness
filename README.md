@@ -13,6 +13,7 @@ Many entries are 2025–2026 preprints without peer review; a venue is listed on
   - [Why agents fail](#why-agents-fail)
   - [Parallel agents and coordination](#parallel-agents-and-coordination)
   - [Cost and token use](#cost-and-token-use)
+  - [Harness self-improvement](#harness-self-improvement)
   - [Graph-grounded code generation](#graph-grounded-code-generation)
   - [Code graphs for retrieval and navigation](#code-graphs-for-retrieval-and-navigation)
   - [Agent tool interfaces (MCP)](#agent-tool-interfaces-mcp)
@@ -69,6 +70,10 @@ Many entries are 2025–2026 preprints without peer review; a venue is listed on
 - [Analyzing and Mitigating Cost-Inefficient Behaviors in Coding Agents](https://arxiv.org/abs/2609.30725) – Repeated retrieval and re-runs cost up to 22.75% per task; developer-written skills cut cost up to 41.73%. *Under review, 2026.*
 - [Tokenomics](https://arxiv.org/abs/2601.14470) – Code review takes 59.4% of tokens; refinement and verification dominate cost. *Preprint, 2026.*
 - [When Agents Coordinate](https://arxiv.org/abs/2608.16801) – Coordinator agent gives no reliable gain; shared files cut output tokens ~42%. *2026.*
+
+### Harness self-improvement
+
+- [Harness²: Recursive Agent Harnessing for an Open World](https://arxiv.org/abs/2610.14224) – Agent refines its own harness without verifiers (contrastive Propose-Probe-Compose) and distills the edits into a harness for future tasks; up to +11.8 pp on three professional benchmarks. *Preprint, 2026.*
 
 ### Graph-grounded code generation
 
