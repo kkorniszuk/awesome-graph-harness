@@ -22,6 +22,7 @@ Many entries are 2025–2026 preprints without peer review; a venue is listed on
   - [Architecture decisions and knowledge](#architecture-decisions-and-knowledge)
   - [Provenance](#provenance)
   - [Surveys](#surveys)
+- [Tools](tools.md)
 - [Contributing](#contributing)
 - [License](#license)
 
