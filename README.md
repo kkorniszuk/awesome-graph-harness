@@ -46,6 +46,7 @@ Many entries are 2025–2026 preprints without peer review; a venue is listed on
 - [KGCompass](https://arxiv.org/abs/2503.21710) – Knowledge graph links issues and PRs to code; multi-hop paths find 89.7% of bugs with no location hint. *2025.*
 - [Codebase-Memory](https://arxiv.org/abs/2603.27277) – Tree-sitter code graph via 14 typed MCP tools; 10× fewer tokens than reading files. *Preprint, 2026.*
 - [Codified Context](https://arxiv.org/abs/2602.20478) – Agent knowledge split into a "hot" constitution and a "cold" spec base served through MCP. *2026.*
+- [Ontology-Grounded Project Memory (MOOSEDev)](https://arxiv.org/abs/2608.13662) – Decisions, lessons and constraints in an OWL/SHACL knowledge graph with lifecycle and supersession, served over MCP; 0.98–1.00 on supersession, set and negation queries vs 0.06–0.27 for vector memory. *NeSy 2026 Industry Track.*
 - [GraphRAG-Bench](https://arxiv.org/abs/2506.05690) – GraphRAG helps on multi-hop questions, often loses to plain RAG on simple lookups. *ICLR 2026.*
 
 ### Architecture models and traceability
