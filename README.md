@@ -120,6 +120,7 @@ Many entries are 2025–2026 preprints without peer review; a venue is listed on
 ### Cost and token use
 
 - [Analyzing and Mitigating Cost-Inefficient Behaviors in Coding Agents](https://arxiv.org/abs/2609.30725) – Repeated retrieval and re-runs cost up to 22.75% per task; developer-written skills cut cost up to 41.73%. *Under review, 2026.*
+- [Don't Over-Engineer It](https://arxiv.org/abs/2612.04613) – Agent patches run 0.67–8.20× the reference fix (median); a three-sentence "minimal change" prompt cuts size 40% and input tokens up to 42% across 14 models, with no significant change in resolution. *AgenticSE @ AAAI 2027.*
 - [Tokenomics](https://arxiv.org/abs/2601.14470) – Code review takes 59.4% of tokens; refinement and verification dominate cost. *Preprint, 2026.*
 - [When Agents Coordinate](https://arxiv.org/abs/2608.16801) – Coordinator agent gives no reliable gain; shared files cut output tokens ~42%. *2026.*
 
