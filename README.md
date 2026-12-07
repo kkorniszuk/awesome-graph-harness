@@ -76,8 +76,8 @@ Many entries are 2025–2026 preprints without peer review; a venue is listed on
 - [DRAFT-ing Architectural Design Decisions using LLMs](https://arxiv.org/abs/2504.08207) – Retrieval + few-shot + fine-tuning on 4,911 ADRs. *2025.*
 - [ADR generation with LLMs (DRAFT predecessor)](https://arxiv.org/abs/2403.01709) – Earlier study of LLM-generated design decisions. *ICSA 2024.*
 - [Using LLMs in Generating Design Rationale](https://arxiv.org/abs/2504.20781) – Precision ~0.27, recall 0.63–0.72: good at "what did we forget", bad at "what is true". *ACM TOSEM 2025.*
-- Semantic Modeling of ADRs (Karetnikov et al.) – ADRs as semantic models. *SANER 2024 ERA.*
-- Using ADRs in Open Source Projects (Buchgeher et al.) – How ADRs are used in practice. *IEEE Access 2023.*
+- [Semantic Modeling of ADRs (Karetnikov et al.)](https://www.researchgate.net/publication/382313831_Semantic_Modeling_of_Architecture_Decision_Records_to_Enable_AI-based_Analysis) – ADRs as semantic models. *SANER 2024 ERA.*
+- [Using ADRs in Open Source Projects (Buchgeher et al.)](https://ieeexplore.ieee.org/document/10155430) – How ADRs are used in practice. *IEEE Access 2023.*
 
 ### Software factories
 
@@ -136,7 +136,7 @@ Many entries are 2025–2026 preprints without peer review; a venue is listed on
 
 ### Provenance
 
-- [PROV-AGENT](https://arxiv.org/abs/2508.02866) – Provenance graph for tracing AI agent decisions in workflows.
+- [PROV-AGENT](https://arxiv.org/abs/2508.02866) – Provenance graph for tracing AI agent decisions in workflows. *2025.*
 
 ### Surveys
 
